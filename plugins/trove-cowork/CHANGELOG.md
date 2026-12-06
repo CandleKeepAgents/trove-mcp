@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6 — Unique directory display name
+
+- Change the directory display name from "Trove" to "Trove — Knowledge for agents". The Claude directory refused 1.1.5 because "Trove" matches another organization's plugin name. The new name matches the Trove MCP connector listing.
+
 ## 1.1.5 — No summary box after answers
 
 - Answers end right after the answer. The boxed Trove summary (Read, Learned, How it helped, Worth remembering) is removed. Inline page citations stay, so every claim can still be checked.
