@@ -20,7 +20,7 @@ Make two submissions:
 
 | Submission | Portal choice | Source |
 |---|---|---|
-| The plugin (skill, 4 sub-agents, connector) | **Plugin bundle** | Repository `CandleKeepAgents/trove-mcp`, plugin path `plugins/trove-cowork`, branch `main` |
+| The plugin (skill, 4 sub-agents, connector) | **Plugin bundle** | Repository `CandleKeepAgents/trove-mcp`, plugin path `plugins/heytrove`, branch `main` |
 | The MCP server | **MCP connector** | `https://heytrove.ai/api/v1/mcp` |
 
 Anthropic tells you to submit the server as a connector also, when your plugin uses a server that you operate. The connector listing gives you the server details, the authentication settings and the dashboard, and it lets you pair the server with the plugin.
@@ -31,7 +31,7 @@ Anthropic tells you to submit the server as a connector also, when your plugin u
 
 ### Verified submission checkpoint — 2026-10-04
 
-The portal currently has the `heytrove` **MCP server** listing in review. That connector submission does not install this repository's agent definitions. The plugin bundle must be submitted separately from `plugins/trove-cowork` on `main`; check the portal for an existing bundle draft before creating one. The four native agent files are already in `agents/` and are discovered by the Claude plugin loader.
+The portal currently has the `heytrove` **MCP server** listing in review. That connector submission does not install this repository's agent definitions. The plugin bundle must be submitted separately from `plugins/heytrove` on `main`; check the portal for an existing bundle draft before creating one. The four native agent files are already in `agents/` and are discovered by the Claude plugin loader.
 
 Bundled agents run in Cowork and Claude Code; ordinary Claude chat uses the direct workflow fallback in the `trove` skill. See [Anthropic's host support guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). A local validator passing is not proof of OAuth, agent execution or successful marketplace submission. Validate the exact merged commit in the portal and complete its owner acknowledgements before submitting.
 
@@ -42,11 +42,11 @@ The CI workflow `.github/workflows/validate.yml` does the local checks. The port
 | Requirement | Status |
 |---|---|
 | Public GitHub repository | Yes: `CandleKeepAgents/trove-mcp` is public. |
-| `claude plugin validate` passes | Yes: `claude plugin validate --strict ./plugins/trove-cowork` and `claude plugin validate --strict .` pass (Claude Code 2.1.285). CI runs both. |
+| `claude plugin validate` passes | Yes: `claude plugin validate --strict ./plugins/heytrove` and `claude plugin validate --strict .` pass (Claude Code 2.1.285). CI runs both. |
 | `.claude-plugin/plugin.json` in the plugin folder | Yes |
-| `name` is lowercase, hyphens, 64 characters or fewer, not a reserved word | Yes: `trove-cowork` |
+| `name` is lowercase, hyphens, 64 characters or fewer, not a reserved word | Yes: `heytrove` |
 | `description`, `author`, `version` are set | Yes |
-| README of 40 words or more in the plugin folder | Yes: `plugins/trove-cowork/README.md` |
+| README of 40 words or more in the plugin folder | Yes: `plugins/heytrove/README.md` |
 | LICENSE in the plugin folder | Yes: MIT, holder Trove |
 | Consistent versions | Yes: `plugin.json`, `marketplace.json`, the CHANGELOG top entry and `chatgpt/plugin.json` are all the same version (now 1.1.4). CI fails if they differ. |
 | Remote MCP server has `type: http` and an `https://` URL | Yes |
@@ -96,7 +96,7 @@ Connector listing (portal **Listing** step):
 |---|---|
 | Server name (100 characters) | Trove |
 | One-liner (200 characters) | Your AI's knowledge library: search, read and cite your books to the page, add marketplace books, and write knowledge documents. |
-| Description (2000 characters) | **TODO:** write it. Start from `plugins/trove-cowork/README.md`. Anthropic cannot edit it after you submit. |
+| Description (2000 characters) | **TODO:** write it. Start from `plugins/heytrove/README.md`. Anthropic cannot edit it after you submit. |
 | Categories (1 to 5) | **TODO:** for example Knowledge, Productivity, Research |
 | Documentation URL | https://heytrove.ai/install?surface=cowork |
 | Support page | https://heytrove.ai/support (public, no sign-in; monorepo PR 510) |

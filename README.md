@@ -8,7 +8,7 @@ This repository contains:
 
 | Folder | Contents |
 |---|---|
-| `plugins/trove-cowork/` | The Claude plugin: the `trove` skill, four sub-agents, and the Trove connector |
+| `plugins/heytrove/` | The Claude plugin: the `trove` skill, four sub-agents, and the Trove connector |
 | `.claude-plugin/marketplace.json` | The Claude plugin marketplace with the name `trove` |
 | `chatgpt/` | The OpenAI package: main workflow, onboarding, four specialist skills, MCP configuration and submission checklist |
 | `claude/` | The submission checklist for Anthropic's directory |
@@ -24,7 +24,7 @@ Plugins need a paid Claude plan (Pro, Max, Team or Enterprise).
 1. Open **Customize → Plugins**. In Cowork, open the **Cowork** tab first.
 2. Click **Add → Add marketplace → Add from a repository**.
 3. Enter `CandleKeepAgents/trove-mcp`.
-4. Find **trove-cowork** in the plugin list and click **Install**.
+4. Find **heytrove** in the plugin list and click **Install**.
 5. Sign in with your heytrove.ai account and click **Authorize**.
 
 On the Free plan, or to use only the connector without the skill and the sub-agents, open **Settings → Connectors → Add custom connector** and enter this URL. On a Team or Enterprise plan, an owner adds it first in **Admin settings → Connectors**.
