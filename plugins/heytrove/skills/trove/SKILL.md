@@ -58,7 +58,7 @@ The tools, and who calls them (add a row here when the server gains a tool):
 
 ## Orientation
 
-At the start of a Trove task, call `trove:library_summary` once. It returns the user's tier (`FREE` / `PRO`), item count, most recent items, and the list of active **manuscripts**. This is the Cowork equivalent of the SessionStart context the Claude Code plugin gets from its hook — you need the manuscripts for the end-of-task step and the tier for the Professional upgrade block.
+At the start of a Trove task, call `heytrove:library_summary` once. It returns the user's tier (`FREE` / `PRO`), item count, most recent items, and the list of active **manuscripts**. This is the Cowork equivalent of the SessionStart context the Claude Code plugin gets from its hook — you need the manuscripts for the end-of-task step and the tier for the Professional upgrade block.
 
 Do not repeat this call mid-task, and never let it stand in for spawning the librarian.
 
@@ -112,7 +112,7 @@ When the librarian's `### Marketplace actions` section says it subscribed to som
 
 **Librarian health notes.** If the librarian flagged a book with a line like `⚠ "Title" failed to process — <reason>`, pass that one line through to the user. It explains why an obviously relevant book contributed nothing.
 
-If that note says a book's `health` is `partial`, most of its pages are blank — usually a book imported by an older importer. Offer to call `trove:reprocess_item { itemId }` to rebuild it from the original file; the book stays readable while that runs. Only offer it for `partial`. A re-import re-runs the same importer, so it won't rescue a scan with no text layer (`empty`), a scanned / image-only source with almost no real text (`unreadable`), or a hard extraction failure (`failed`) — offering it there just wastes the user's time. For `unreadable`, tell the user a text-based copy of the book needs to be uploaded instead.
+If that note says a book's `health` is `partial`, most of its pages are blank — usually a book imported by an older importer. Offer to call `heytrove:reprocess_item { itemId }` to rebuild it from the original file; the book stays readable while that runs. Only offer it for `partial`. A re-import re-runs the same importer, so it won't rescue a scan with no text layer (`empty`), a scanned / image-only source with almost no real text (`unreadable`), or a hard extraction failure (`failed`) — offering it there just wastes the user's time. For `unreadable`, tell the user a text-based copy of the book needs to be uploaded instead.
 
 **Read limit reached.** If the item-reader reports that the monthly read limit is exhausted ("Monthly read limit reached", "Upgrade to Professional"), that message *is* the answer. Relay it verbatim, including its upgrade link. Do not retry, do not re-spawn the reader, and do not report it as "couldn't retrieve the content".
 

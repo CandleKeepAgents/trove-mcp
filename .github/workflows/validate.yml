@@ -80,8 +80,8 @@ jobs:
 
           [ "$(jq -r '.name' "$PLUGIN")" = "heytrove" ] || { echo "::error::plugin.json name must be heytrove"; exit 1; }
           [ "$(jq -r '.name' "$MARKET")" = "trove" ] || { echo "::error::marketplace name must be trove"; exit 1; }
-          [ "$(jq -r '.mcpServers.trove.url' "$MCP")" = "https://heytrove.ai/api/v1/mcp" ] \
-            || { echo "::error::.mcp.json must declare server 'trove' at https://heytrove.ai/api/v1/mcp"; exit 1; }
+          [ "$(jq -r '.mcpServers.heytrove.url' "$MCP")" = "https://heytrove.ai/api/v1/mcp" ] \
+            || { echo "::error::.mcp.json must declare server 'heytrove' at https://heytrove.ai/api/v1/mcp"; exit 1; }
           [ "$(jq -r '.mcpServers | keys | length' "$MCP")" = "1" ] \
             || { echo "::error::.mcp.json must declare exactly one server"; exit 1; }
 

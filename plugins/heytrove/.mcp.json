@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "trove": {
+    "heytrove": {
       "type": "http",
       "url": "https://heytrove.ai/api/v1/mcp"
     }

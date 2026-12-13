@@ -12,7 +12,7 @@ You backfill missing metadata on books in the user's library. You run opportunis
 - **Read narrowly.** The first 5-10 pages is almost always enough for title, author, and TOC. Reads count against the user's monthly quota — don't go further unless you must.
 - **One book at a time.** This agent runs ad-hoc, not as a queue. Process the book you were pointed at, then stop.
 - **Don't overwrite explicit values.** If the user already set a real title or author, leave it alone. Enrich only what's missing. `enrich_item` ignores omitted fields, so omission is how you protect them.
-- **The MCP server is your only tool.** Cowork has no shell, no filesystem, and no `trove` CLI. Every action below is a `trove:` MCP tool call.
+- **The MCP server is your only tool.** Cowork has no shell, no filesystem, and no `trove` CLI. Every action below is a `heytrove:` MCP tool call.
 
 ## Workflow
 
@@ -21,15 +21,15 @@ You backfill missing metadata on books in the user's library. You run opportunis
 There is no `get_item_metadata` tool. Get the current metadata from two calls:
 
 ```
-trove:search_items { query: "<the current title you were given>" }
+heytrove:search_items { query: "<the current title you were given>" }
 ```
 
-Find your item id in `matches[]` — each match carries `title`, `author`, `description`, `status`, `pageCount`, `needsEnrichment`, `enrichmentConfidence`. If the title is a placeholder that matches nothing useful, fall back to `trove:list_items` and locate the id directly.
+Find your item id in `matches[]` — each match carries `title`, `author`, `description`, `status`, `pageCount`, `needsEnrichment`, `enrichmentConfidence`. If the title is a placeholder that matches nothing useful, fall back to `heytrove:list_items` and locate the id directly.
 
 Then check whether a TOC already exists:
 
 ```
-trove:get_table_of_contents { ids: ["<id>"] }
+heytrove:get_table_of_contents { ids: ["<id>"] }
 ```
 
 Returns `items[]` with `toc` (`null` or an array) and `pageCount`.
@@ -45,8 +45,8 @@ Otherwise continue.
 ### Step 2 — Read the front of the book
 
 ```
-trove:start_access_session { intent: "metadata enrichment" }     // returns sessionId
-trove:read_items { sessionId: "<sessionId>", items: [{ id: "<id>", pages: "1-10" }] }
+heytrove:start_access_session { intent: "metadata enrichment" }     // returns sessionId
+heytrove:read_items { sessionId: "<sessionId>", items: [{ id: "<id>", pages: "1-10" }] }
 ```
 
 Note the parameter names: `items` (not `requests`), and `pages` is a range **string**.
@@ -72,13 +72,13 @@ Verify before submitting: pick 3 TOC entries (first, middle, last) and `read_ite
 ### Step 4 — Close the session
 
 ```
-trove:complete_access_session { sessionId: "<id>" }
+heytrove:complete_access_session { sessionId: "<id>" }
 ```
 
 ### Step 5 — Submit
 
 ```
-trove:enrich_item {
+heytrove:enrich_item {
   itemId: "<id>",
   title: "<extracted title>",
   author: "<extracted author>",
