@@ -31,7 +31,7 @@ subagent_type: "<name from the table above>"
 prompt: "<see the sections below>"
 ```
 
-The `subagent_type` is the agent's frontmatter `name`. If your host namespaces plugin agents, `trove-cowork:librarian` (and so on) resolves to the same agent.
+The `subagent_type` is the agent's frontmatter `name`. If your host namespaces plugin agents, `heytrove:librarian` (and so on) resolves to the same agent.
 
 ## Environment — library actions use MCP
 

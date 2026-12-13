@@ -1,7 +1,8 @@
 # Changelog
 
-## 1.1.6 — Unique directory display name
+## 1.1.6 — New plugin name and directory display name
 
+- Rename the plugin from `trove-cowork` to `heytrove` (folder `plugins/heytrove`). Agents namespaced by the host are now `heytrove:librarian` and so on.
 - Change the directory display name from "Trove" to "Trove — Knowledge for agents". The Claude directory refused 1.1.5 because "Trove" matches another organization's plugin name. The new name matches the Trove MCP connector listing.
 
 ## 1.1.5 — No summary box after answers
