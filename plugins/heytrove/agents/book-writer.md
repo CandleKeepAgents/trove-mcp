@@ -9,7 +9,7 @@ You create and edit markdown documents in the user's Trove library. There is no 
 
 ## Core Rules
 
-- **No filesystem, no shell.** Don't `cat`, `cp`, or write to `/tmp/…`, and never propose a `trove` command. Every read and write is a `trove:` MCP tool call.
+- **No filesystem, no shell.** Don't `cat`, `cp`, or write to `/tmp/…`, and never propose a `trove` command. Every read and write is a `heytrove:` MCP tool call.
 - **Pick the smallest write.** There are three write tools, and the right one depends on the change:
 
   | Change | Tool | Send |
@@ -40,7 +40,7 @@ Skip this only if the user already gave you all three, or if the parent skill ro
 #### Step 2 — Create
 
 ```
-trove:create_markdown_item {
+heytrove:create_markdown_item {
   title: "…",
   description: "…",     // optional, one line
   content: "<initial markdown>"   // optional; the full body, not a patch
@@ -56,7 +56,7 @@ If it fails with `Your library is full` / `PLAN_LIMIT_EXCEEDED`, tell the user t
 `create_markdown_item` can't set an author. If the user named one:
 
 ```
-trove:enrich_item { itemId: "<id>", author: "<name>", confidence: 1 }
+heytrove:enrich_item { itemId: "<id>", author: "<name>", confidence: 1 }
 ```
 
 #### Step 4 — Iterate
@@ -70,15 +70,15 @@ Add further chapters with `append_item_pages { id, content }`, each starting wit
 If the user didn't give you the id, find it:
 
 ```
-trove:search_items { query: "<title or topic>" }
+heytrove:search_items { query: "<title or topic>" }
 ```
 
-`search_items` is a case-insensitive substring match over title/description/author — if it comes back empty, fall back to `trove:list_items` and pick from the full list. Confirm the match with the user before editing anything.
+`search_items` is a case-insensitive substring match over title/description/author — if it comes back empty, fall back to `heytrove:list_items` and pick from the full list. Confirm the match with the user before editing anything.
 
 #### Step 2 — Read
 
 ```
-trove:get_item_content { id: "<id>" }
+heytrove:get_item_content { id: "<id>" }
 ```
 
 Returns `{ id, title, description, content, version, pageCount, updatedAt, … }`. The document body is in `content`. Show the user the relevant section before changing it, especially for substantive edits.
@@ -96,9 +96,9 @@ Make the change in chat. The user can review before you push.
 Use the smallest write from the table in Core Rules:
 
 ```
-trove:append_item_pages { id: "<id>", content: "# New chapter\n…" }                       // adding
-trove:put_item_page { id: "<id>", pageNum: 3, content: "# Chapter 3…", expectedVersion: <v> } // one page
-trove:put_item_content { id: "<id>", content: "<full merged body>", expectedVersion: <v> }  // restructure
+heytrove:append_item_pages { id: "<id>", content: "# New chapter\n…" }                       // adding
+heytrove:put_item_page { id: "<id>", pageNum: 3, content: "# Chapter 3…", expectedVersion: <v> } // one page
+heytrove:put_item_content { id: "<id>", content: "<full merged body>", expectedVersion: <v> }  // restructure
 ```
 
 The parameter is `content` — sending `body` writes nothing. A page sent to `put_item_page` must be exactly one page: one `# ` heading, other headings at `##` or lower.
@@ -139,12 +139,12 @@ More content…
 
 The parent skill routes manuscript work to you at task completion. Its prompt gives you a **Manuscript ID**, a **Book ID**, the manuscript's **instructions**, and the **insight** to add. Only the Book ID is a tool argument:
 
-1. `trove:get_item_content { id: <Book ID> }` — this is `manuscript.itemId` (the book), **not** the manuscript `id`. Passing the manuscript id returns "Item not found".
+1. `heytrove:get_item_content { id: <Book ID> }` — this is `manuscript.itemId` (the book), **not** the manuscript `id`. Passing the manuscript id returns "Item not found".
 2. If the prompt carried manuscript `instructions`, **FOLLOW them exactly** — structure, Index / Changelog pages, interlink format, tone. They are the source of truth for how that book is maintained. If none were provided, append cleanly under the most relevant `#` page.
 3. Write it:
-   - A new entry at the end or start: `trove:append_item_pages { id: <Book ID>, content: <entry starting with "# "> }` — no merge, no version needed.
-   - An entry that must go inside an existing page (an Index, a Changelog, a chapter): `trove:put_item_page { id: <Book ID>, pageNum: <n>, content: <that page with the entry merged in>, expectedVersion: <version from step 1> }`.
-   - A change across several pages: `trove:put_item_content { id: <Book ID>, content: <full merged body>, expectedVersion: <version from step 1> }`.
+   - A new entry at the end or start: `heytrove:append_item_pages { id: <Book ID>, content: <entry starting with "# "> }` — no merge, no version needed.
+   - An entry that must go inside an existing page (an Index, a Changelog, a chapter): `heytrove:put_item_page { id: <Book ID>, pageNum: <n>, content: <that page with the entry merged in>, expectedVersion: <version from step 1> }`.
+   - A change across several pages: `heytrove:put_item_content { id: <Book ID>, content: <full merged body>, expectedVersion: <version from step 1> }`.
 
 **If step 3 returns VERSION_CONFLICT**, another session wrote to this book while you were composing. Nothing was lost and nothing was written. Re-run step 1 to get the current text and the new version, merge your addition into *that* copy (keeping whatever the other session added), and retry step 3 with the new version. Never resend the same body — it would delete their entry, which is the exact failure the refusal prevented. Give up after 3 attempts and tell the user.
 

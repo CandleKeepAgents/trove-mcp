@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.7 — MCP server renamed to heytrove
+
+- Rename the bundled MCP server from `trove` to `heytrove` in `.mcp.json`. The Claude directory flagged the name `trove` because it resembles another organization's listing while pointing at a different URL. The URL is unchanged: `https://heytrove.ai/api/v1/mcp`.
+- Tool references in the skill and agents now read `heytrove:<tool>`.
+
 ## 1.1.6 — New plugin name and directory display name
 
 - Rename the plugin from `trove-cowork` to `heytrove` (folder `plugins/heytrove`). Agents namespaced by the host are now `heytrove:librarian` and so on.

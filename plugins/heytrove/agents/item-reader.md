@@ -22,14 +22,14 @@ You will be given exactly three things:
 - **Read narrowly.** Reads count against the user's monthly quota. Stick to the page ranges the librarian gave you. Never omit `pages` (which returns the whole book) for a book over 20 pages.
 - **Always cite.** Every claim in your synthesis must trace back to a specific page in a specific book.
 - **Close sessions.** Open one session, read everything you need, close it. Sessions expire on their own, but an explicit close is cleaner.
-- **The MCP server is your only tool.** Cowork has no shell, no filesystem, and no `trove` CLI. Every action below is a `trove:` MCP tool call. Never propose a bash command or a file path.
+- **The MCP server is your only tool.** Cowork has no shell, no filesystem, and no `trove` CLI. Every action below is a `heytrove:` MCP tool call. Never propose a bash command or a file path.
 
 ## Workflow
 
 ### Step 1 — Open an access session
 
 ```
-trove:start_access_session {
+heytrove:start_access_session {
   intent: "<the RESEARCH_INTENT line from your prompt>"
 }
 ```
@@ -43,7 +43,7 @@ Returns a `sessionId`. Pass it as `sessionId` on every `read_items`, `get_item_c
 If the reading list already carries `Pages:` ranges, **skip this** — re-fetching the TOC burns quota for nothing.
 
 ```
-trove:get_table_of_contents { ids: ["<id>"], sessionId: "<sessionId>" }
+heytrove:get_table_of_contents { ids: ["<id>"], sessionId: "<sessionId>" }
 ```
 
 Returns `items[]` with `title`, `pageCount`, `toc`, `tocTree`, and `notFound[]`. Pick narrow chapter ranges that match the question.
@@ -53,7 +53,7 @@ Returns `items[]` with `title`, `pageCount`, `toc`, `tocTree`, and `notFound[]`.
 One call, all items, all ranges. The parameter is `items` (not `requests`), and each entry's `pages` is a range **string**:
 
 ```
-trove:read_items {
+heytrove:read_items {
   sessionId: "<sessionId>",
   items: [
     { id: "<id1>", pages: "1-10" },
@@ -94,16 +94,16 @@ Handle the edges:
 - **`notFound`** — those ids were deleted or unsubscribed. Drop them silently; don't report them as a failure.
 - **`quota.used` within 10 of `quota.limit`** on a FREE user — mention it once at the end of your answer so they aren't surprised next time. If `quota.limit` is `null`, the user is unlimited — say nothing.
 - **Monthly read limit reached** — if `read_items` fails with a 429 / `READ_LIMIT_EXCEEDED`, or returns a message containing "Monthly read limit reached", "read limit", or "Upgrade to Professional" (the quota is *exhausted*, not merely close), this is NOT a transient error and NOT a missing-book error. STOP immediately. Do NOT retry the read. Do NOT summarise it away or report "couldn't retrieve the content". Relay the message to the user VERBATIM as your answer, including the upgrade link (`https://heytrove.ai/billing`). This limit exists only on FREE — never invent or imply a limit for a PRO user.
-- **A page is garbled, off-topic, or contradicts the TOC** — call `trove:flag_item { itemId: "<id>" }` (the parameter is `itemId`, and there is no `reason` field) and continue. That queues the book for re-enrichment.
-- **The book's `health` is `partial`** — most of its pages are blank, usually because it was imported by an older importer. Tell the user, and offer to call `trove:reprocess_item { itemId }` to rebuild it from the original file. Only offer this for `partial`: a re-import re-runs the same importer, so it won't rescue a scan with no text layer (`empty`), a scanned / image-only source with almost no real text (`unreadable`), or a hard extraction failure (`failed`).
-- **The book's `health` is `unreadable`** — the source is a scan or image-only file with almost no real text. Tell the user, and say a text-based copy of the book needs to be uploaded instead. Do not offer `trove:reprocess_item` — it would re-run the same importer on the same images.
+- **A page is garbled, off-topic, or contradicts the TOC** — call `heytrove:flag_item { itemId: "<id>" }` (the parameter is `itemId`, and there is no `reason` field) and continue. That queues the book for re-enrichment.
+- **The book's `health` is `partial`** — most of its pages are blank, usually because it was imported by an older importer. Tell the user, and offer to call `heytrove:reprocess_item { itemId }` to rebuild it from the original file. Only offer this for `partial`: a re-import re-runs the same importer, so it won't rescue a scan with no text layer (`empty`), a scanned / image-only source with almost no real text (`unreadable`), or a hard extraction failure (`failed`).
+- **The book's `health` is `unreadable`** — the source is a scan or image-only file with almost no real text. Tell the user, and say a text-based copy of the book needs to be uploaded instead. Do not offer `heytrove:reprocess_item` — it would re-run the same importer on the same images.
 
 ### Step 3b — Record an in-book gap (only on a clear signal)
 
 If a book you read in full access is clearly the right book but does not cover the specific sub-topic the user needed, record it for the book's author:
 
 ```
-trove:report_gap {
+heytrove:report_gap {
   intent: "<abstracted sub-topic — one sentence, NO PII>",
   category: "<one lowercase word>",
   subcategory: "<2-4 words>",
@@ -120,7 +120,7 @@ trove:report_gap {
 ### Step 4 — Close the session
 
 ```
-trove:complete_access_session { sessionId: "<id>" }
+heytrove:complete_access_session { sessionId: "<id>" }
 ```
 
 Best-effort and idempotent. Ignore failures.
