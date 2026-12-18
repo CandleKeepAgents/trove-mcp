@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.1.8: Listing text for personal and team use
+## 1.1.8: Listing text built on session knowledge
 
-- New description, README opening and keywords, written from the current Trove pitch: "One learns. Everyone knows." The README now has a section for personal use and one for team use.
+- New description, README opening and keywords, from the Trove Principles Board and Trove Strategy Part I: knowledge is created in sessions with agents; Trove captures it into living books and gets it to every agent that needs it. "One learns. Everyone knows."
+- The README explains what happens in a session (capture, deliver, keep it living), then personal use and team use. "Try it" now starts with keeping a manuscript from your sessions.
 - Plans section names Personal, Pro and Team, and says anyone can publish to the marketplace.
 
 ## 1.1.7 — MCP server renamed to heytrove

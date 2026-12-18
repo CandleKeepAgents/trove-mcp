@@ -2,23 +2,23 @@
 
 **One learns. Everyone knows.**
 
-Your team learns something new every day. But what one person teaches their AI never reaches the rest of the team. Trove gets every lesson to every agent that needs it.
+A company's most important knowledge isn't written anywhere. It's created every day, when people work with their agents: a decision, a correction, a better way. Today each of those stays in one session. Trove captures it, keeps it as a living book, and gets it to every agent that needs it.
 
-Trove is a library your agents read while they work. Ask a question, and Claude finds the right books, reads the right pages, and answers with page citations you can check, instead of guessing.
+## What happens in a session
+
+- **Capture.** When you finish a task, Trove checks your manuscripts, the books you keep on a topic. If the session produced a lesson worth keeping, the book-writer adds it: on its own for a manuscript you set to update automatically, or after your yes. You see one line saying what was added. The conversation stays yours; only the lesson goes into the book.
+- **Deliver.** The next time an agent works on that topic, it finds the book, reads the right pages, and answers with page citations you can check, instead of guessing.
+- **Keep it living.** Every change is versioned. When a reader's agent finds something a book doesn't cover, the book's author gets the topic (never the question), so the book keeps growing.
 
 ## For you
 
-- **Write your know-how once.** Save a decision, a correction or a better way into a book. Next time, Claude reads it instead of you explaining it again.
-- **Your sources, cited.** The PDFs, ebooks and markdown documents you upload, read and cited page by page.
-- **Expert books.** Add a book from the Trove marketplace and Claude follows it in the same answer.
+Your sessions build your own library. The lessons you work out with Claude go into books you own, so you never explain the same thing twice. Add your PDFs and expert books from the Trove marketplace, and Claude reads and cites them too. Publish a book, and you get the credit when it helps someone else.
 
 Personal is free, and it never needs a team.
 
 ## For your team
 
-- **One Team Library.** Share a book with your team, and every teammate's agent reads and cites it like their own.
-- **Owned by the people who know.** The person who holds the know-how owns the book and keeps it current, with no Git or pull requests. Teammates suggest changes; the owner approves them.
-- **Lessons that travel.** Add what you worked out in a session to a team book, and the next teammate's agent already knows it.
+What one person teaches their agent reaches every teammate's agent. Share a manuscript with your team, and the lesson one person captured becomes part of every teammate's agent the next time it works on that topic. The book stays credited to the person who knew it. Teammates suggest changes, and the owner approves them.
 
 This is the Cowork sibling of our Claude Code plugin (`trove`). Same behaviour, adapted to Cowork's runtime. Trove was formerly called CandleKeep, and this plugin succeeds `candlekeep-cowork`.
 
@@ -72,23 +72,23 @@ Everything runs through the connector. Cowork has no shell and no filesystem, so
 
 The skill activates from plain language — no slash command needed. Concrete prompts to start with:
 
-**1. Research a question against your own library**
+**1. Keep a book from your sessions**
+
+> Start a manuscript called "How we deploy" and keep it updated from my sessions.
+
+From then on, when a task you finish teaches something non-obvious about deploying, Trove adds it to that book and tells you in one line. Share the book with your team, and their agents read it too.
+
+**2. Ask a question against your library**
 
 > What does my library say about testing for SQL injection? Cite the pages.
 
 The librarian picks the two or three books that actually cover it, the reader pulls the relevant pages, and you get an answer that cites each book and page inline, so you can verify every claim.
 
-**2. Find and add a book from the marketplace**
+**3. Find and add a book from the marketplace**
 
 > I need to get up to speed on Prisma. Check the Trove marketplace, add the best book, and summarise how it handles migrations.
 
 The librarian browses community-published listings, subscribes to the best match, then reads it in the same turn. If nothing on the marketplace fits either, it records the gap so we know what to publish next.
-
-**3. Write or update a knowledge document**
-
-> Draft a knowledge doc called "On-Call Escalation Policy" covering our rotation and severity levels. Then add a section on paging escalation.
-
-The book-writer creates the markdown item in your library, then edits it in place on the follow-up. Every save is versioned, so nothing is overwritten irrecoverably.
 
 **More things that work**
 
