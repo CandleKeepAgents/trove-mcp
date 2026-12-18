@@ -1,6 +1,6 @@
 ---
 name: trove
-description: Runs the Trove librarian and reader pipeline in Cowork and Claude Code, with a direct workflow in ordinary Claude chat. Spawns the librarian to find relevant books in the user's library and the marketplace, spawns the item-reader to read the selected pages, and answers with citations. Also delegates writing and editing books, and metadata enrichment. Use whenever the user asks a research, summarisation, citation, "what does my [book/library] say about…" question, or wants to write a knowledge document.
+description: Trove holds the know-how this user and their team have written down or captured from earlier sessions with agents: how they do things, decisions, corrections and playbooks, plus expert books. Use it before starting non-trivial work in an area where they may already have know-how (how we deploy, our conventions, the regulation we follow, our brand voice), so the work follows their way instead of the model's default; when the user asks a research, citation or "what does my library or team say about…" question; when the user corrects you or makes a decision worth keeping; and when a task ends, to capture its lesson into their manuscripts. Spawns the librarian to pick books and the item-reader to read only the pages needed, answers with page citations, and hands writing to the book-writer. Skip it for trivial edits and small talk.
 user-invocable: false
 ---
 
