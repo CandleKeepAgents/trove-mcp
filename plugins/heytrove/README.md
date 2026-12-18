@@ -27,11 +27,13 @@ Most people start with a note vault (a "second brain"), markdown and skills in a
 | | Note vaults, Git repos and homemade scripts | Trove |
 |---|---|---|
 | **Getting knowledge in** | Someone has to stop and write it up. Most of what people work out in their sessions never gets written. | The lesson is captured from the session into your manuscript when you finish a task. You decide what's kept. |
-| **Keeping it current** | Notes go stale, and nobody knows which ones. Someone has to own the cleanup. | Every change is versioned. Gaps that readers' agents hit go back to the author. Teammates suggest fixes; the owner approves. |
-| **Finding the right part** | The agent searches a folder, or loads one or two of the team's hundreds of skills, and misses the rest. | The librarian picks the books that cover the question, the reader pulls the pages, and every claim is cited to the page. |
+| **Keeping it current** | Notes go stale, and nobody knows which ones. In a repo, saving a lesson is a commit waiting on a reviewer, and every reader has to pull to see it. | Every change is versioned. Gaps that readers' agents hit go back to the author. Teammates suggest fixes; the owner approves. |
+| **Finding the right part** | You build the index yourself. The agent greps by keyword, reads whole files, or loads one or two of the team's hundreds of skills and misses the rest. | The librarian picks the books that cover the question, the reader reads only those pages, and every claim is cited to the page. |
 | **Getting it back into the agent** | Sync scripts, hooks, servers and bots that someone has to build and keep running. | One install. A hosted connector; nothing to write, run or maintain. |
 | **Sharing** | A vault is one person's. In a repo, only people comfortable with Git and pull requests can add to it. | Share a book with your team in one step. Lawyers, marketers and leads write in plain language, with no Git. |
 | **Across agents** | Wired into one tool. | The same books in Claude, ChatGPT, Codex, Cursor and more. |
+
+You don't have to give up what you use. Keep your code and skills in Git and your notes where they are, and put in Trove what your agents need to know.
 
 This is the Cowork sibling of our Claude Code plugin (`trove`). Same behaviour, adapted to Cowork's runtime. Trove was formerly called CandleKeep, and this plugin succeeds `candlekeep-cowork`.
 
