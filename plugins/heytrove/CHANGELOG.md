@@ -4,6 +4,7 @@
 
 - New description, README opening and keywords, from the Trove Principles Board and Trove Strategy Part I: knowledge is created in sessions with agents; Trove captures it into living books and gets it to every agent that needs it. "One learns. Everyone knows."
 - The README explains what happens in a session (capture, deliver, keep it living), then personal use and team use. "Try it" now starts with keeping a manuscript from your sessions.
+- New README section, "Why not a second brain or a Git repo?": how Trove compares with note vaults, Git repos and homemade scripts on capture, upkeep, retrieval, tooling, sharing and agent coverage.
 - Plans section names Personal, Pro and Team, and says anyone can publish to the marketplace.
 
 ## 1.1.7 — MCP server renamed to heytrove
