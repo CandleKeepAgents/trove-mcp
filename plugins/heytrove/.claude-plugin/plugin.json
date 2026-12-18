@@ -1,7 +1,7 @@
 {
   "name": "heytrove",
-  "version": "1.1.7",
-  "description": "AI agent access to your Trove document library inside Claude Cowork. Research questions using your uploaded PDFs and markdown files with citations, browse and subscribe to the marketplace, and create or edit knowledge documents \u2014 all backed by a public MCP server with OAuth.",
+  "version": "1.1.8",
+  "description": "A library your agents read while they work, with every answer cited to the page. For you: your PDFs, notes and expert books, so you stop re-explaining how you work. For your team: a shared Team Library, so what one person writes down becomes a book every teammate's agent reads. One learns. Everyone knows.",
   "author": {
     "name": "heytrove.ai",
     "email": "support@heytrove.ai",
@@ -9,12 +9,12 @@
   },
   "license": "MIT",
   "keywords": [
-    "knowledge-base",
-    "documents",
-    "pdf",
     "library",
-    "research",
+    "team-library",
+    "playbooks",
     "citations",
+    "research",
+    "pdf",
     "cowork"
   ],
   "homepage": "https://heytrove.ai",

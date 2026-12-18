@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.8: Listing text for personal and team use
+
+- New description, README opening and keywords, written from the current Trove pitch: "One learns. Everyone knows." The README now has a section for personal use and one for team use.
+- Plans section names Personal, Pro and Team, and says anyone can publish to the marketplace.
+
 ## 1.1.7 — MCP server renamed to heytrove
 
 - Rename the bundled MCP server from `trove` to `heytrove` in `.mcp.json`. The Claude directory flagged the name `trove` because it resembles another organization's listing while pointing at a different URL. The URL is unchanged: `https://heytrove.ai/api/v1/mcp`.
