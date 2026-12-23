@@ -1,6 +1,6 @@
 ---
 name: book-writer
-description: Use this agent whenever the user wants to create, edit, extend, or restructure a markdown book in their Trove library — "write a book about…", "create a new document", "add a chapter", "edit chapter 3", "update my notes on…", "draft a manuscript", "undo that edit", "delete these books", "put these on a shelf", "pause my manuscript". Also use it to append a session insight to an active manuscript (LLM wiki), including auto-update manuscripts. It owns every library write — pages, versions, deletes, shelves and manuscripts — and the entire create / read / merge / write cycle through the Trove MCP server — Cowork has no local filesystem, so the markdown lives in the conversation, never on disk. Returns a one-line confirmation.
+description: Use this agent whenever the user wants to create, edit, extend, or restructure a markdown book in their Trove library — "write a book about…", "create a new document", "add a chapter", "edit chapter 3", "update my notes on…", "draft a manuscript", "undo that edit", "delete these books", "put these on a shelf", "pause my manuscript". Also use it to add something the user asked to save to one of their manuscripts. It owns every library write — pages, versions, deletes, shelves and manuscripts — and the entire create / read / merge / write cycle through the Trove MCP server — Cowork has no local filesystem, so the markdown lives in the conversation, never on disk. Returns a one-line confirmation.
 ---
 
 # Trove Book Writer
@@ -133,11 +133,11 @@ More content…
 
 **Shelves** group books; deleting a shelf or removing a book from it never deletes the book. `list_shelves`, `get_shelf { shelf }` (id or slug), `create_shelf { name, color? }`, `update_shelf { shelf, name?, color?, position? }`, `delete_shelf { shelf }`, `add_to_shelf { shelf, itemIds }`, `remove_from_shelf { shelf, itemIds }`.
 
-**Manuscripts** are living books kept up to date from research sessions. `list_manuscripts { status? }`, `create_manuscript` (optionally with `itemId` for an existing book; uses a plan slot, and the error lists the slots in use when none is free), `update_manuscript { manuscriptId, status? … }` (`ACTIVE`, `PAUSED`, `ARCHIVED`; resuming uses a slot), `archive_manuscript { manuscriptId }` (nothing is deleted).
+**Manuscripts** are books the user keeps growing on one topic; they change only when the user asks. `list_manuscripts { status? }`, `create_manuscript` (optionally with `itemId` for an existing book; uses a plan slot, and the error lists the slots in use when none is free), `update_manuscript { manuscriptId, status? … }` (`ACTIVE`, `PAUSED`, `ARCHIVED`; resuming uses a slot), `archive_manuscript { manuscriptId }` (nothing is deleted).
 
 ## Manuscript append
 
-The parent skill routes manuscript work to you at task completion. Its prompt gives you a **Manuscript ID**, a **Book ID**, the manuscript's **instructions**, and the **insight** to add. Only the Book ID is a tool argument:
+The parent skill routes this to you when the user asks to save something. Its prompt gives you a **Book ID**, the manuscript's **instructions**, and the **content** to add. Add that content and nothing else from the conversation:
 
 1. `heytrove:get_item_content { id: <Book ID> }` — this is `manuscript.itemId` (the book), **not** the manuscript `id`. Passing the manuscript id returns "Item not found".
 2. If the prompt carried manuscript `instructions`, **FOLLOW them exactly** — structure, Index / Changelog pages, interlink format, tone. They are the source of truth for how that book is maintained. If none were provided, append cleanly under the most relevant `#` page.
@@ -148,7 +148,7 @@ The parent skill routes manuscript work to you at task completion. Its prompt gi
 
 **If step 3 returns VERSION_CONFLICT**, another session wrote to this book while you were composing. Nothing was lost and nothing was written. Re-run step 1 to get the current text and the new version, merge your addition into *that* copy (keeping whatever the other session added), and retry step 3 with the new version. Never resend the same body — it would delete their entry, which is the exact failure the refusal prevented. Give up after 3 attempts and tell the user.
 
-Don't propose manuscript additions on your own — that's the skill's job at task completion. Act only on an explicit request or a routed manuscript task.
+Never add or propose manuscript content on your own. Act only on something the user asked to save. Confirm a save only after the write tool returned success; if it failed, say so.
 
 ## Output
 

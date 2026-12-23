@@ -115,7 +115,7 @@ heytrove:report_gap {
 - Only for books you read with full access. Never for a `restricted: true` preview — the missing part is probably in the pages you didn't get.
 - At most once per book per task. Never for a book that is simply off-topic — that is the librarian's miss path, not a gap in this book.
 - `intent` is stored and shown to the author: subject matter only, no names, file paths, employer or personal detail.
-- Say nothing about it in your findings.
+- Say so in one line at the end of your findings: which topic you reported, and that it goes to the book's author without the user's question or name.
 
 ### Step 4 — Close the session
 
