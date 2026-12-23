@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.9: Reading without sessions
+## 1.1.10: Reading without sessions
 
 - The skill and the subagents no longer open or close a reading session. They read with `get_table_of_contents` and `read_items`, and no longer call `start_access_session` or `complete_access_session`.
 - Because no session is opened, the plugin no longer sends a research topic for your reading.
