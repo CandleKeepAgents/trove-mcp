@@ -6,15 +6,15 @@
     "url": "https://heytrove.ai"
   },
   "metadata": {
-    "description": "Trove gives your AI agents a library they can actually read. Install the Cowork plugin to research your own PDFs and markdown documents with page-level citations, browse and subscribe to marketplace books, and write knowledge documents back to your library \u2014 all over a hosted MCP server, with no local CLI to install.",
-    "version": "1.1.7"
+    "description": "Trove gives your AI agents a library they can actually read. Install the Cowork plugin to research your own PDFs and markdown documents with page-level citations, browse and subscribe to marketplace books, and write knowledge documents back to your library — all over a hosted MCP server, with no local CLI to install.",
+    "version": "1.1.8"
   },
   "plugins": [
     {
       "name": "heytrove",
       "source": "./plugins/heytrove",
-      "version": "1.1.7",
-      "description": "AI agent access to your Trove document library in Claude Cowork. Bundles the trove skill, four specialist sub-agents (librarian, item-reader, book-writer, book-enricher) and the hosted Trove MCP connector, so research, marketplace subscriptions and document writing all work with no local CLI or filesystem."
+      "version": "1.1.8",
+      "description": "What you work out with Claude usually stays in that one session. Trove captures the lesson into a living book your agents read and cite. For you: your sessions build your own library. For your team: what one person teaches their agent reaches every teammate's agent. One learns. Everyone knows. Bundles the trove skill, four sub-agents (librarian, item-reader, book-writer, book-enricher) and the hosted Trove connector; nothing to install locally."
     }
   ]
 }

@@ -1,8 +1,39 @@
-# Trove for Claude Cowork
+# Trove for Claude
 
-Give Claude a library it can actually read.
+**One learns. Everyone knows.**
 
-Trove turns the PDFs, ebooks and markdown documents you've collected into a knowledge source Claude can search, read and cite inside Cowork. Ask a question, and Claude finds the right books, reads the right pages, and answers with page-level citations instead of guessing from memory. It can also browse the Trove marketplace for a book you don't own yet, and write or update knowledge documents in your library.
+A company's most important knowledge isn't written anywhere. It's created every day, when people work with their agents: a decision, a correction, a better way. Today each of those stays in one session. Trove captures it, keeps it as a living book, and gets it to every agent that needs it.
+
+## What happens in a session
+
+- **Capture.** When you finish a task, Trove checks your manuscripts, the books you keep on a topic. If the session produced a lesson worth keeping, the book-writer adds it: on its own for a manuscript you set to update automatically, or after your yes. You see one line saying what was added. The conversation stays yours; only the lesson goes into the book.
+- **Deliver.** The next time an agent works on that topic, it finds the book, reads the right pages, and answers with page citations you can check, instead of guessing.
+- **Keep it living.** Every change is versioned. When a reader's agent finds something a book doesn't cover, the book's author gets the topic (never the question), so the book keeps growing.
+
+## For you
+
+Your sessions build your own library. The lessons you work out with Claude go into books you own, so you never explain the same thing twice. Add your PDFs and expert books from the Trove marketplace, and Claude reads and cites them too. Publish a book, and you get the credit when it helps someone else.
+
+Personal is free, and it never needs a team.
+
+## For your team
+
+What one person teaches their agent reaches every teammate's agent. Share a manuscript with your team, and the lesson one person captured becomes part of every teammate's agent the next time it works on that topic. The book stays credited to the person who knew it. Teammates suggest changes, and the owner approves them.
+
+## Why not a second brain or a Git repo?
+
+Most people start with a note vault (a "second brain"), markdown and skills in a Git repo, or scripts they wrote themselves. It works for one person for a while. Then the same problems show up:
+
+| | Note vaults, Git repos and homemade scripts | Trove |
+|---|---|---|
+| **Getting knowledge in** | Someone has to stop and write it up. Most of what people work out in their sessions never gets written. | The lesson is captured from the session into your manuscript when you finish a task. You decide what's kept. |
+| **Keeping it current** | Notes go stale, and nobody knows which ones. In a repo, saving a lesson is a commit waiting on a reviewer, and every reader has to pull to see it. | Every change is versioned. Gaps that readers' agents hit go back to the author. Teammates suggest fixes; the owner approves. |
+| **Finding the right part** | You build the index yourself. The agent greps by keyword, reads whole files, or loads one or two of the team's hundreds of skills and misses the rest. | The librarian picks the books that cover the question, the reader reads only those pages, and every claim is cited to the page. |
+| **Getting it back into the agent** | Sync scripts, hooks, servers and bots that someone has to build and keep running. | One install. A hosted connector; nothing to write, run or maintain. |
+| **Sharing** | A vault is one person's. In a repo, only people comfortable with Git and pull requests can add to it. | Share a book with your team in one step. Lawyers, marketers and leads write in plain language, with no Git. |
+| **Across agents** | Wired into one tool. | The same books in Claude, ChatGPT, Codex, Cursor and more. |
+
+You don't have to give up what you use. Keep your code and skills in Git and your notes where they are, and put in Trove what your agents need to know.
 
 This is the Cowork sibling of our Claude Code plugin (`trove`). Same behaviour, adapted to Cowork's runtime. Trove was formerly called CandleKeep, and this plugin succeeds `candlekeep-cowork`.
 
@@ -14,14 +45,14 @@ This is the Cowork sibling of our Claude Code plugin (`trove`). Same behaviour, 
 
 1. Open **Customize → Plugins → Add marketplace**.
 2. Paste `CandleKeepAgents/trove-mcp` and confirm.
-3. **Trove** now appears in the plugin list — click **Install**.
+3. **Trove — Knowledge for agents** now appears in the plugin list — click **Install**.
 4. Claude prompts you to sign in to Trove so the bundled connector can reach your library. Sign in with the same account you use on [heytrove.ai](https://heytrove.ai) and click **Authorize**.
 
 That's it. Installing the plugin adds the skill, the four subagents, and the Trove connector together — no terminal involved. Click **Update** on the marketplace to pull later versions.
 
 > Once the plugin is listed in Anthropic's plugin directory, steps 1–2 collapse into **Browse plugins**; marketplaces you added by hand keep working either way.
 
-Don't have a library yet? [Create a free Trove account](https://heytrove.ai) and upload a few PDFs first — the plugin reads whatever is in your account.
+Don't have a library yet? [Create a free Trove account](https://heytrove.ai) and upload a few PDFs first. The plugin reads whatever is in your account, including books your team shares with you.
 
 Illustrated walkthrough: <https://heytrove.ai/install?surface=cowork>
 
@@ -56,23 +87,23 @@ Everything runs through the connector. Cowork has no shell and no filesystem, so
 
 The skill activates from plain language — no slash command needed. Concrete prompts to start with:
 
-**1. Research a question against your own library**
+**1. Keep a book from your sessions**
+
+> Start a manuscript called "How we deploy" and keep it updated from my sessions.
+
+From then on, when a task you finish teaches something non-obvious about deploying, Trove adds it to that book and tells you in one line. Share the book with your team, and their agents read it too.
+
+**2. Ask a question against your library**
 
 > What does my library say about testing for SQL injection? Cite the pages.
 
 The librarian picks the two or three books that actually cover it, the reader pulls the relevant pages, and you get an answer that cites each book and page inline, so you can verify every claim.
 
-**2. Find and add a book from the marketplace**
+**3. Find and add a book from the marketplace**
 
 > I need to get up to speed on Prisma. Check the Trove marketplace, add the best book, and summarise how it handles migrations.
 
 The librarian browses community-published listings, subscribes to the best match, then reads it in the same turn. If nothing on the marketplace fits either, it records the gap so we know what to publish next.
-
-**3. Write or update a knowledge document**
-
-> Draft a knowledge doc called "On-Call Escalation Policy" covering our rotation and severity levels. Then add a section on paging escalation.
-
-The book-writer creates the markdown item in your library, then edits it in place on the follow-up. Every save is versioned, so nothing is overwritten irrecoverably.
 
 **More things that work**
 
@@ -101,10 +132,11 @@ Disconnect Trove in Claude’s connector settings. Access tokens expire within o
 
 The plugin respects the same limits as the rest of Trove:
 
-- **Personal (free)** — a small item limit, a monthly read limit, and two-page previews of Professional marketplace books.
-- **Professional** — a much larger item limit, unlimited reads, full access to Professional books, and the ability to publish to the marketplace.
+- **Personal (free)**: a small book limit, a monthly read limit, and previews of Pro marketplace books.
+- **Pro**: a larger book limit, unlimited reads, and full access to Pro marketplace books.
+- **Team**: a shared Team Library for everyone on the team, priced per seat.
 
-The current numbers for each plan are on <https://heytrove.ai/billing>.
+Anyone can publish a book to the marketplace, on any plan. The current numbers for each plan are on <https://heytrove.ai/billing>.
 
 If you hit a limit, the plugin says so in one line and links to `/billing`. It never silently truncates an answer.
 
@@ -153,8 +185,8 @@ Open <https://heytrove.ai/dashboard> in your browser first, then retry the insta
 **It says my library is empty.**
 The plugin reads the account you authorised. Confirm you signed in with the same email you use on heytrove.ai, and that your uploads finished processing (the dashboard's Library Health view flags anything stuck or failed).
 
-**An answer mentions a "Professional preview".**
-That book comes from the marketplace and its author scoped full access to Professional. On the free plan you see the first two pages. Upgrade at <https://heytrove.ai/billing> and ask Claude to redo the answer with the full book.
+**An answer mentions a "Pro preview".**
+That book comes from the marketplace and its author scoped full access to Pro. On the free plan you see a preview. Upgrade at <https://heytrove.ai/billing> and ask Claude to redo the answer with the full book.
 
 **A book is listed but reads as empty.**
 It likely failed to process — often a scanned PDF with no text layer. The plugin will flag it in its answer; re-upload an OCR'd copy, or check Library Health in the dashboard.
