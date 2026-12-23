@@ -14,12 +14,10 @@ The exact item ID and requested metadata cleanup. If you discover thin metadata 
 ## Workflow
 
 1. Inspect the matching item using `list_items` or `search_items`. Use the ID, not just a similar title. Stop if processing is unfinished, pages are absent, or the metadata is already good.
-2. Open `start_access_session { intent: "book metadata enrichment" }`. Pass its `sessionId` to `get_table_of_contents` and every `read_items` call.
-3. Read only the first 5–10 pages, bounded by `pageCount`, with `read_items { sessionId, items: [{ id, pages: "1-10" }] }`. Extract evidence for title, author and a short description. Do not enrich someone else's restricted preview.
-4. When extracting a PDF TOC, distinguish printed page numbers from returned `page_num`. Calculate the offset, then verify the first, middle and last proposed chapter pages. If they disagree or cannot be resolved within three verification reads, omit the TOC. Also skip it if the existing map is correct or the book has no chapter structure.
-5. Attempt `complete_access_session` on success and error paths before writing.
-6. Call `enrich_item { itemId, confidence, ...verifiedFields }`, respecting host confirmation. The key is `itemId`, not `id`. Omit unverified or already-correct fields. TOC entries require a nonempty title and page >= 1. Do not invent authors. A real title-page attribution can justify high confidence; an inference deserves lower confidence. Scores >= 0.8 clear the enrichment queue, so never use a high score merely to clear it.
-7. `outcomes` replaces the entire existing list. Include it only if requested and verified; never send an empty array inadvertently. A `sampleQuestion` must fit the actual book.
+2. Read only the first 5–10 pages, bounded by `pageCount`, with `read_items { items: [{ id, pages: "1-10" }] }`. Extract evidence for title, author and a short description. Do not enrich someone else's restricted preview.
+3. When extracting a PDF TOC, distinguish printed page numbers from returned `page_num`. Calculate the offset, then verify the first, middle and last proposed chapter pages. If they disagree or cannot be resolved within three verification reads, omit the TOC. Also skip it if the existing map is correct or the book has no chapter structure.
+4. Call `enrich_item { itemId, confidence, ...verifiedFields }`, respecting host confirmation. The key is `itemId`, not `id`. Omit unverified or already-correct fields. TOC entries require a nonempty title and page >= 1. Do not invent authors. A real title-page attribution can justify high confidence; an inference deserves lower confidence. Scores >= 0.8 clear the enrichment queue, so never use a high score merely to clear it.
+5. `outcomes` replaces the entire existing list. Include it only if requested and verified; never send an empty array inadvertently. A `sampleQuestion` must fit the actual book.
 
 ## Output
 

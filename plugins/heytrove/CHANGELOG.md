@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.10: Reading without sessions
+
+- The skill and the subagents no longer open or close a reading session. They read with `get_table_of_contents` and `read_items`, and no longer call `start_access_session` or `complete_access_session`.
+- Because no session is opened, the plugin no longer sends a research topic for your reading.
+- This works with the current server, which accepts a read without a session, and with a server that no longer has the two session tools.
+
 ## 1.1.8: Listing text built on session knowledge
 
 - New description, README opening and keywords, from the Trove Principles Board and Trove Strategy Part I: knowledge is created in sessions with agents; Trove captures it into living books and gets it to every agent that needs it. "One learns. Everyone knows."

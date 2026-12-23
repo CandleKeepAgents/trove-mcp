@@ -19,7 +19,7 @@ Delegation does not override host approval prompts or authorize unrelated writes
 | Agent | `subagent_type` | Responsibility | Returns |
 |---|---|---|---|
 | Librarian | `librarian` | Finds books. Lists the library, browses and subscribes to the marketplace, pulls TOCs, ranks. Never reads pages. Owns the miss path (`report_gap` + `suggest_book`). | `## Reading List` **or** `### No relevant books found` + `<gap_signal>` |
-| Item reader | `item-reader` | Reads the page ranges on the reading list, opens and closes the access session, synthesizes with citations. | `## Findings` + `## Sources consulted` |
+| Item reader | `item-reader` | Reads the page ranges on the reading list, synthesizes with citations. | `## Findings` + `## Sources consulted` |
 | Book writer | `book-writer` | Creates and edits markdown books and manuscripts through the MCP server. | One-line confirmation (`Created "Title" (id: …)`) |
 | Book enricher | `book-enricher` | Backfills missing title / author / description / TOC on thin books. | `## Enrichment` block |
 
@@ -45,12 +45,12 @@ The tools, and who calls them (add a row here when the server gains a tool):
 | `whoami` | setup skill |
 | `list_items`, `search_items`, `get_table_of_contents`, `browse_marketplace`, `subscribe_marketplace` | librarian (discovery) |
 | `report_gap`, `suggest_book`, `list_book_gaps`, `resolve_book_gap`, `restore_book_gap` | librarian (library misses, and reader requests on the user's own books) |
-| `start_access_session`, `read_items`, `get_item_content`, `get_table_of_contents`, `complete_access_session`, `flag_item`, `reprocess_item`, `report_gap` with `aboutItemId` | item-reader — passes the `sessionId` from `start_access_session` on every read; `reprocess_item` only after the user agrees; records an in-book gap when a fully read book lacks the sub-topic |
+| `read_items`, `get_item_content`, `get_table_of_contents`, `flag_item`, `reprocess_item`, `report_gap` with `aboutItemId` | item-reader — `reprocess_item` only after the user agrees; records an in-book gap when a fully read book lacks the sub-topic |
 | `create_markdown_item`, `get_item_content`, `append_item_pages`, `put_item_page`, `put_item_content` | book-writer (writing) |
 | `list_item_versions`, `restore_item_version`, `delete_items`, `unsubscribe_marketplace` | book-writer (undo and removal — confirms with the user first) |
 | `list_shelves`, `get_shelf`, `create_shelf`, `update_shelf`, `delete_shelf`, `add_to_shelf`, `remove_from_shelf` | book-writer (shelves) |
 | `list_manuscripts`, `create_manuscript`, `update_manuscript`, `archive_manuscript` | book-writer (manuscripts) |
-| `enrich_item` (plus its own `start_access_session` / `read_items` / `complete_access_session`) | book-enricher |
+| `enrich_item` (plus its own `read_items`) | book-enricher |
 
 **Do not call the other tools yourself.** Every tool in the table except `library_summary` and `whoami` belongs to a sub-agent. The only tool you call directly is `library_summary`, once, for orientation and manuscript context.
 
