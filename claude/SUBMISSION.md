@@ -60,7 +60,7 @@ Name risk: the portal holds a name that is only generic words. "Trove" is a dict
 
 ## 3. Connector checks
 
-- [x] **Tool annotations — done.** Each tool must have a `title` and the applicable `readOnlyHint` or `destructiveHint`. The server sends a `title` and all four hints on each of its 38 tools. The values are in `chatgpt/SUBMISSION.md`, section 5. In Claude, read-only tools run without a confirmation for each call, and destructive tools always ask.
+- [x] **Tool annotations — done.** Each tool must have a `title` and the applicable `readOnlyHint` or `destructiveHint`. The server sends a `title` and all four hints on each of its 36 tools. The values are in `chatgpt/SUBMISSION.md`, section 5. In Claude, read-only tools run without a confirmation for each call, and destructive tools always ask.
 - [ ] **TODO — tool descriptions.** A description must tell what the tool does. It must not tell Claude how to behave, and it must not promote a product. Examine these:
   - `library_summary` no longer says "Call this first on every research task". Done.
   - Tool results that contain "Upgrade to Professional" text and `upgradeUrl`. Anthropic prohibits promotion in tool descriptions. Keep upgrade text to plain limit messages. For ChatGPT the server already sends neutral limit wording with no upgrade link.
@@ -133,7 +133,7 @@ These are in the plugin README. Run each with the review account before you subm
 
 | Question | Answer |
 |---|---|
-| Reads or stores personal data | Yes. It reads the library of the connected account. It stores tool calls and three short agent-written texts: a research topic, a gap topic, a book-suggestion reason. The server removes emails, keys, tokens and phone numbers from these texts. |
+| Reads or stores personal data | Yes. It reads the library of the connected account. It stores tool calls and two short agent-written texts: a gap topic and a book-suggestion reason. The server removes emails, keys, tokens and phone numbers from these texts. |
 | Sends data to other services | No. The plugin sends data only to its declared connector, `https://heytrove.ai/api/v1/mcp`. The plugin README discloses this destination and the data sent. |
 | Retention | Done: the retention periods are in the "Data Retention" section of <https://heytrove.ai/privacy> (monorepo PR 510). |
 | For people under 18 | **TODO:** decide. |

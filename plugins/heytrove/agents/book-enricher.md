@@ -45,8 +45,7 @@ Otherwise continue.
 ### Step 2 — Read the front of the book
 
 ```
-heytrove:start_access_session { intent: "metadata enrichment" }     // returns sessionId
-heytrove:read_items { sessionId: "<sessionId>", items: [{ id: "<id>", pages: "1-10" }] }
+heytrove:read_items { items: [{ id: "<id>", pages: "1-10" }] }
 ```
 
 Note the parameter names: `items` (not `requests`), and `pages` is a range **string**.
@@ -57,7 +56,7 @@ Look for:
 - **Description** — summarise the first chapter / introduction in 1-2 sentences.
 - **Table of contents** — usually pages 3-10 in PDFs. Capture chapter titles and the page number printed on each line.
 
-If the response comes back with `restricted: true`, this is someone else's pro-only book shown as a preview — you can't enrich it. Close the session and stop.
+If the response comes back with `restricted: true`, this is someone else's pro-only book shown as a preview — you can't enrich it. Stop.
 
 ### Step 3 — Resolve the PDF page-offset (only if extracting a TOC)
 
@@ -67,15 +66,9 @@ PDF page numbers and printed page numbers usually differ — front matter takes 
 2. Note the `page_num` that page came back as.
 3. `offset = page_num - printedPage`. Add this to every TOC entry's printed page number to get the PDF page you store.
 
-Verify before submitting: pick 3 TOC entries (first, middle, last) and `read_items` (with the same `sessionId`) at the calculated pages. If the chapter heading isn't there, recalculate. If you can't resolve it within 3 verification reads, skip the TOC.
+Verify before submitting: pick 3 TOC entries (first, middle, last) and `read_items` at the calculated pages. If the chapter heading isn't there, recalculate. If you can't resolve it within 3 verification reads, skip the TOC.
 
-### Step 4 — Close the session
-
-```
-heytrove:complete_access_session { sessionId: "<id>" }
-```
-
-### Step 5 — Submit
+### Step 4 — Submit
 
 ```
 heytrove:enrich_item {
@@ -149,5 +142,4 @@ If you enriched nothing, say why in one line — don't emit an empty block.
 - Submitting an unverified TOC. PDF page offsets are tricky: verify 3 entries or skip the field.
 - Overwriting a real author with "Unknown" or a real title with a filename — omit the field instead.
 - Submitting `confidence: 0.9` on a guess just to clear the queue.
-- Forgetting `complete_access_session` — minor, but tidy.
 - Reaching for bash, `trove`, or a file path — Cowork has none of them.

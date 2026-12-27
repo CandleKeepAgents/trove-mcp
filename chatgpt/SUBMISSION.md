@@ -77,7 +77,7 @@ Before uploading 1.1.4, test: ordinary chat runs discovery and cited reads direc
 Server URL: `https://heytrove.ai/api/v1/mcp` (streamable HTTP).
 
 - [ ] **TODO — domain verification.** OpenAI gives a challenge token. The webapp serves `https://heytrove.ai/.well-known/openai-apps-challenge` from the environment variable `OPENAI_APPS_CHALLENGE`. Set that variable on the heytrove.ai service to the token from the dashboard, then let OpenAI verify.
-- [x] **Tool annotations — done.** OpenAI requires three explicit boolean values on each tool: `readOnlyHint`, `destructiveHint`, `openWorldHint`. The server sends all four hints (with `idempotentHint`) on each of its 38 tools. Values as the server sends them ("new" marks the 20 tools added in 1.1.0). Every write tool sends `destructiveHint: true`, including tools that only add something, because Anthropic's connector review requires it for any tool that modifies data. When the server gets a new tool, add a row here:
+- [x] **Tool annotations — done.** OpenAI requires three explicit boolean values on each tool: `readOnlyHint`, `destructiveHint`, `openWorldHint`. The server sends all four hints (with `idempotentHint`) on each of its 36 tools. Values as the server sends them ("new" marks the 20 tools added in 1.1.0). Every write tool sends `destructiveHint: true`, including tools that only add something, because Anthropic's connector review requires it for any tool that modifies data. When the server gets a new tool, add a row here:
 
 | Tool | readOnlyHint | idempotentHint | destructiveHint | openWorldHint | |
 |---|---|---|---|---|---|
@@ -98,7 +98,6 @@ Server URL: `https://heytrove.ai/api/v1/mcp` (streamable HTTP).
 | `append_item_pages` | false | false | true | false | new |
 | `create_shelf` | false | false | true | false | new |
 | `create_manuscript` | false | false | true | false | new |
-| `start_access_session` | false | false | true | false |  |
 | `report_gap` | false | false | true | false |  |
 | `flag_item` | false | true | true | false |  |
 | `update_shelf` | false | true | true | false | new |
@@ -106,7 +105,6 @@ Server URL: `https://heytrove.ai/api/v1/mcp` (streamable HTTP).
 | `update_manuscript` | false | true | true | false | new |
 | `resolve_book_gap` | false | true | true | false | new |
 | `restore_book_gap` | false | true | true | false | new |
-| `complete_access_session` | false | true | true | false |  |
 | `subscribe_marketplace` | false | true | true | false |  |
 | `suggest_book` | false | true | true | false |  |
 | `put_item_content` | false | false | true | false |  |
@@ -124,7 +122,8 @@ Server URL: `https://heytrove.ai/api/v1/mcp` (streamable HTTP).
 - [ ] UI widgets are optional. Trove submits as a data-only app, so it needs no `_meta.ui.resourceUri`, no HTML resource and no CSP.
 - [x] **Server instructions — done.** The server sends an `instructions` string (approximately 1,600 characters). OpenAI recommends 512 characters or fewer; this is a recommendation, not a check. Keep the main workflow in the first 500 characters, because a client can shorten the text. Tool descriptions must describe what the tool does. They must not tell the model to call other tools or to promote a product.
 - [x] **Upgrade text in tool results — done (server side).** The guidelines prohibit plan offers, upgrade prompts, and links to checkout pages in the app. When the client is ChatGPT (identified by the OAuth redirect host), limit messages use neutral wording, and results contain no `upgradeUrl` and no billing link.
-- [ ] Check that no tool result contains session IDs, trace IDs or diagnostic metadata that the user did not ask for. `start_access_session` must return its `sessionId`, because `complete_access_session` needs it.
+- [ ] Check that no tool result contains session IDs, trace IDs or diagnostic metadata that the user did not ask for.
+- [ ] **TODO:** Two session tools are gone from the table in section 5. After the server release that removes them, scan the tools again in the portal. Submit again if OpenAI asks for it.
 
 ## 6. Authentication (OAuth 2.1)
 

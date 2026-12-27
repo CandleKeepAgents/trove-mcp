@@ -73,7 +73,7 @@ The four subagents:
 | Subagent | What it does |
 |---|---|
 | **librarian** | Finds books. Lists your library, browses the marketplace, subscribes to relevant listings, pulls tables of contents, and returns a short reading list of book ids + page ranges. Never reads pages. If nothing relevant exists, it reports the gap and can suggest a book worth adding. For books you wrote, it shows what readers are asking for. |
-| **item-reader** | Reads the pages on that reading list, opens and closes the access session, and returns findings with citations to specific pages. If a book it read in full does not cover the sub-topic you needed, it tells the book's author as an abstracted topic, never your question. |
+| **item-reader** | Reads the pages on that reading list and returns findings with citations to specific pages. If a book it read in full does not cover the sub-topic you needed, it tells the book's author as an abstracted topic, never your question. |
 | **book-writer** | Creates and edits markdown books in your library — new knowledge docs, new chapters, single-page revisions, and updates to your manuscripts. It also undoes edits from version history, deletes books (after you confirm), and manages your shelves and manuscripts. |
 | **book-enricher** | Cleans up thin metadata in the background: a book that came in as `scan_001.pdf` with no author and no table of contents gets a real title, author and TOC. |
 
@@ -153,22 +153,21 @@ This plugin sends data to **one destination only: `https://heytrove.ai/api/v1/mc
 What the plugin sends to it:
 
 - **Library requests**: the tool calls that list, search, read, create, edit, enrich or delete items in your Trove library, add or remove marketplace books, and manage shelves and manuscripts, with the item ids, page ranges and document text those calls need.
-- **Research topics**: a one-line topic for each reading session, a topic your library does not cover, and the reason for a book suggestion (details in the table below).
+- **Research topics**: a topic your library does not cover, and the reason for a book suggestion (details in the table below).
 - **OAuth tokens** that prove which Trove account you connected.
 
 How Trove stores and uses this data, and for how long, is in the privacy policy: <https://heytrove.ai/privacy>.
 
 All traffic goes to `https://heytrove.ai/api/v1/mcp` over TLS. Tokens are stored hashed at rest and bound to this specific resource (RFC 8707), so a stolen token can't be replayed against another MCP server.
 
-**We store no transcript of your Cowork conversation** — no prompt stream, no turns, no message history. What we do keep is the tool calls themselves plus three short pieces of free text the agent supplies, all of which you can see it write:
+**We store no transcript of your Cowork conversation** — no prompt stream, no turns, no message history. What we do keep is the tool calls themselves plus two short pieces of free text the agent supplies, all of which you can see it write:
 
 | What | Written by | Why we keep it | Limit |
 |---|---|---|---|
-| A one-line research topic | `start_access_session` | Groups a run of reads into one session | 500 chars |
 | An unanswered-question topic | `report_gap` | So we know which book to publish next, and can tell you when it exists | 1000 chars |
 | A book-suggestion rationale | `suggest_book` | De-duplicates suggestions | 1000 chars |
 
-The agents are instructed to write subject matter only ("SQL injection testing"), never your verbatim question. Independently of that, the server redacts recognisable emails, API keys, access tokens and phone numbers from **all three** of the above before storing them — the same redaction pass runs on every writer, so the guarantee does not depend on the agent behaving.
+The agents are instructed to write subject matter only ("SQL injection testing"), never your verbatim question. Independently of that, the server redacts recognisable emails, API keys, access tokens and phone numbers from **both** of the above before storing them — the same redaction pass runs on every writer, so the guarantee does not depend on the agent behaving.
 
 Reader-gap signals shown to a book's author are abstracted topics only ("missing: rollback of failed migrations"), never your question text and never anything identifying you.
 
