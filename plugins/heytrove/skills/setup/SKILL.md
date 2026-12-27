@@ -5,13 +5,13 @@ description: First-run setup check for the Trove plugin. Verifies that the bundl
 
 # Trove — Setup
 
-Trove ships its own MCP connector (`trove` → `https://heytrove.ai/api/v1/mcp`). Installing this plugin adds the skill, the four sub-agents, and that connector in one step — but the connector still needs the user's **OAuth authorization** before any tool call will work. Claude prompts them to sign in during install; this file is how you confirm that the sign-in actually landed.
+Trove ships its own MCP connector (`heytrove` → `https://heytrove.ai/api/v1/mcp`). Installing this plugin adds the skill, the four sub-agents, and that connector in one step — but the connector still needs the user's **OAuth authorization** before any tool call will work. Claude prompts them to sign in during install; this file is how you confirm that the sign-in actually landed.
 
 Everything here is an MCP tool call. Cowork has no shell, no filesystem, and no `trove` CLI — never suggest one.
 
 ## Step 1 — Verify the connection
 
-Call the `whoami` tool on the `trove` MCP server. Nothing else. Do not call `library_summary`, do not spawn sub-agents — this is a connectivity check, not a research run.
+Call the `whoami` tool on the `heytrove` MCP server. Nothing else. Do not call `library_summary`, do not spawn sub-agents — this is a connectivity check, not a research run.
 
 ## Step 2 — Report the result
 
@@ -28,7 +28,7 @@ Then, in one sentence, tell them how to use it: just ask a question about their 
 | What you see | What it means | Tell the user |
 |---|---|---|
 | `401 Unauthorized`, "not authenticated", "invalid token" | Never authorized, or the OAuth grant was revoked / expired | Open **Customize → Connectors**, find **Trove**, and click **Connect** / **Reconnect**. A browser tab opens — sign in with the same account used at `heytrove.ai`, approve the `library:*` and `marketplace:*` scopes, then come back and say "check again". |
-| Tool not found / no `trove` server listed | The bundled connector didn't install | Reinstall the Trove plugin from **Customize → Plugins**, then re-run this check. |
+| Tool not found / no `heytrove` server listed | The bundled connector didn't install | Reinstall the Trove plugin from **Customize → Plugins**, then re-run this check. |
 | Timeout or 5xx | Transient server issue | Say it's a temporary Trove outage and retry once. Do **not** call it an auth problem or a plan limit. |
 
 Never guess the account or tier — those values come from `whoami` or they don't get reported at all. If the user has no Trove account yet, point them at `https://heytrove.ai` to sign up first; the connector can only authorize an existing account.

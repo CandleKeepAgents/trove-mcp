@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.11: Saves only when you ask
+
+- Trove no longer reviews a session at the end of a task, and no longer adds or offers notes on its own. A manuscript changes only when the user asks to save something. A manuscript set to update automatically now only skips the confirmation step after that request.
+- Claude says a note was saved only when the write succeeded.
+- When the plugin reports a missing topic to a book's author or to Trove, it now says so.
+- The onboarding runs only when the user asks for it, after Claude says what it reads and sends.
+- README: new section on the connector tools that delete, send, share, or change access, and a description of the onboarding report under Privacy.
+- Description, README and skill description now say that saving happens on request.
+- Fix: the setup check looked for an MCP server called `trove`; it has been `heytrove` since 1.1.7.
+
 ## 1.1.10: Reading without sessions
 
 - The skill and the subagents no longer open or close a reading session. They read with `get_table_of_contents` and `read_items`, and no longer call `start_access_session` or `complete_access_session`.
