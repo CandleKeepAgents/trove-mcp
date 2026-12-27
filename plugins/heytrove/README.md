@@ -73,7 +73,7 @@ The four subagents:
 | Subagent | What it does |
 |---|---|
 | **librarian** | Finds books. Lists your library, browses the marketplace, subscribes to relevant listings, pulls tables of contents, and returns a short reading list of book ids + page ranges. Never reads pages. If nothing relevant exists, it reports the gap and can suggest a book worth adding. For books you wrote, it shows what readers are asking for. |
-| **item-reader** | Reads the pages on that reading list, opens and closes the access session, and returns findings with citations to specific pages. If a book it read in full does not cover the sub-topic you needed, it tells the book's author as an abstracted topic, never your question, and says so in its findings. |
+| **item-reader** | Reads the pages on that reading list and returns findings with citations to specific pages. If a book it read in full does not cover the sub-topic you needed, it tells the book's author as an abstracted topic, never your question, and says so in its findings. |
 | **book-writer** | Creates and edits markdown books in your library — new knowledge docs, new chapters, single-page revisions, and updates to your manuscripts. It also undoes edits from version history, deletes books (after you confirm), and manages your shelves and manuscripts. |
 | **book-enricher** | Cleans up thin metadata in the background: a book that came in as `scan_001.pdf` with no author and no table of contents gets a real title, author and TOC. |
 
@@ -140,7 +140,7 @@ The connector gives Claude every tool on the Trove server. Most only read your l
 |---|---|---|
 | **Delete or overwrite** | Permanently delete books you own. Delete shelves and clubs. Replace or remove text in a book, or go back to an earlier version. Rebuild a book from its original file. Archive a manuscript. | `delete_items`, `delete_shelf`, `delete_club`, `put_item_content`, `put_item_page`, `edit_book`, `restore_item_version`, `reprocess_item`, `archive_manuscript`, `update_manuscript` |
 | **Send to other people** | Email people an invitation to a club. Send a proposed change to the owner of a team book. Approve or decline a teammate's change. Tell readers that the topic they were missing is now in your book. Send a missing topic to a book's author. | `invite_to_club`, `suggest_change`, `withdraw_suggestion`, `decide_suggestion`, `resolve_book_gap`, `report_gap` |
-| **Send to Trove** | Log a one-line research topic, a topic your library doesn't cover, a book suggestion, a book that reads badly, or whether you accepted an offer to share. | `start_access_session`, `report_gap`, `suggest_book`, `flag_item`, `record_club_share_offer` |
+| **Send to Trove** | Log a topic your library doesn't cover, a book suggestion, a book that reads badly, or whether you accepted an offer to share. | `report_gap`, `suggest_book`, `flag_item`, `record_club_share_offer` |
 | **Read your past chats (onboarding only)** | If you ask for the Trove onboarding, Claude reads your past chats, memory, projects and files to suggest your first books, and sends Trove a report. See [Privacy](#privacy). | `onboarding` |
 | **Share, or change who has access** | Move a book to your team. Create a manuscript for a team. Put a book on a team shelf. Share a book with a club, or stop sharing it. Create or reset a club's invite link. Join or leave a club, or remove a member. | `share_with_team`, `create_manuscript`, `add_to_shelf`, `remove_from_shelf`, `share_to_club`, `unshare_from_club`, `create_club`, `club_invite_link`, `join_club`, `leave_club`, `remove_club_member` |
 | **Add or remove marketplace books** | Add a listed book to your library, or take it out. Adding is free and uses one library slot. | `subscribe_marketplace`, `unsubscribe_marketplace` |
@@ -174,7 +174,7 @@ This plugin sends data to **one destination only: `https://heytrove.ai/api/v1/mc
 What the plugin sends to it:
 
 - **Library requests**: the tool calls that list, search, read, create, edit, enrich or delete items in your Trove library, add or remove marketplace books, and manage shelves and manuscripts, with the item ids, page ranges and document text those calls need.
-- **Research topics**: a one-line topic for each reading session, a topic your library does not cover, and the reason for a book suggestion (details in the table below).
+- **Research topics**: a topic your library does not cover, and the reason for a book suggestion (details in the table below).
 - **OAuth tokens** that prove which Trove account you connected.
 
 How Trove stores and uses this data, and for how long, is in the privacy policy: <https://heytrove.ai/privacy>.
@@ -185,15 +185,14 @@ All traffic goes to `https://heytrove.ai/api/v1/mcp` over TLS. Tokens are stored
 
 **The one exception is the onboarding, which runs only if you ask for it.** Claude then reads your past chats, memory, custom instructions, projects, files and Trove books, and sends Trove a report: your name, role, company and team, counts, up to six short quotes of instructions you repeated, first names of people who come up often, and the books it suggests. A filter removes recognisable emails, phone numbers, keys and passwords first. Only you can open the report unless you share it. The privacy policy lists everything it holds.
 
-What we do keep is the tool calls themselves plus three short pieces of free text the agent supplies, all of which you can see it write:
+What we do keep is the tool calls themselves plus two short pieces of free text the agent supplies, all of which you can see it write:
 
 | What | Written by | Why we keep it | Limit |
 |---|---|---|---|
-| A one-line research topic | `start_access_session` | Groups a run of reads into one session | 500 chars |
 | An unanswered-question topic | `report_gap` | So we know which book to publish next, and can tell you when it exists | 1000 chars |
 | A book-suggestion rationale | `suggest_book` | De-duplicates suggestions | 1000 chars |
 
-The agents are instructed to write subject matter only ("SQL injection testing"), never your verbatim question. Independently of that, the server redacts recognisable emails, API keys, access tokens and phone numbers from **all three** of the above before storing them — the same redaction pass runs on every writer, so the guarantee does not depend on the agent behaving.
+The agents are instructed to write subject matter only ("SQL injection testing"), never your verbatim question. Independently of that, the server redacts recognisable emails, API keys, access tokens and phone numbers from **both** of the above before storing them — the same redaction pass runs on every writer, so the guarantee does not depend on the agent behaving.
 
 Reader-gap signals shown to a book's author are abstracted topics only ("missing: rollback of failed migrations"), never your question text and never anything identifying you.
 

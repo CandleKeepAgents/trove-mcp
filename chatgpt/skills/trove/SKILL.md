@@ -28,8 +28,8 @@ Every library action uses the connected Trove MCP tools; no shell or local files
 
 1. **Orient.** Call `library_summary` once.
 2. **Find books.** Call `list_items` and decide relevance yourself from titles, authors and descriptions. `search_items` is a plain substring match; use it only when the library is too large to scan, and try 2-3 phrasings. If the library does not clearly cover the question, call `browse_marketplace` with the topic. Call `subscribe_marketplace` with a relevant listing ID only when the user requested or approved adding that book, respecting host confirmation; otherwise propose the candidate. After a subscription, call `list_items` again to get the new item IDs.
-3. **Pick pages.** Call `start_access_session` with a one-line topic (subject matter only, never the user's words or anything identifying). Pass its `sessionId` on every `get_table_of_contents`, `read_items` and `get_item_content` call from here on. Call `get_table_of_contents` with all shortlisted item ids in one call; each book counts as one read. Choose narrow ranges (5-20 pages). Use `all` only for books under 20 pages.
-4. **Read.** Call `read_items` once with `sessionId` and `items: [{ id, pages: "12-18" }]` — `pages` is a string. Then call `complete_access_session`.
+3. **Pick pages.** Call `get_table_of_contents` with all shortlisted item ids in one call; each book counts as one read. Choose narrow ranges (5-20 pages). Use `all` only for books under 20 pages.
+4. **Read.** Call `read_items` once with `items: [{ id, pages: "12-18" }]` — `pages` is a string.
 5. **Answer.** Cite every claim as (*Book Title*, p. N). Quote short memorable lines; paraphrase the rest.
 
 Edge cases:

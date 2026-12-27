@@ -85,7 +85,6 @@ Each tool tells the assistant if it only reads, if it can remove or overwrite da
 | `create_manuscript`, `update_manuscript`, `archive_manuscript` | Creates, changes, pauses or archives a manuscript |
 | `subscribe_marketplace` | Adds a marketplace book to the library (no payment) |
 | `unsubscribe_marketplace` | Removes a marketplace book from the library. You can add it again. |
-| `start_access_session`, `complete_access_session` | Starts and ends a reading session |
 | `report_gap` | Records a topic that the library, or one book, does not cover |
 | `suggest_book` | Records a suggested book, so that it is not suggested again |
 | `resolve_book_gap` | Marks reader requests on your book as done and tells those readers |
@@ -105,7 +104,7 @@ Each tool tells the assistant if it only reads, if it can remove or overwrite da
 - Terms: <https://heytrove.ai/terms>
 - Support: <https://heytrove.ai/support> or support@heytrove.ai
 
-Trove does not keep a transcript of your conversation. It keeps the tool calls and three short texts that the assistant writes: a research topic, a topic that the library does not cover, and the reason for a book suggestion. The server removes emails, keys, tokens and phone numbers from these texts before it stores them. The plugin README gives more data.
+Trove does not keep a transcript of your conversation. It keeps the tool calls and two short texts that the assistant writes: a topic that the library does not cover, and the reason for a book suggestion. The server removes emails, keys, tokens and phone numbers from these texts before it stores them. The plugin README gives more data.
 
 ## License
 
